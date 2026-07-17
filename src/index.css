@@ -1,0 +1,383 @@
+:root {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: #13293d;
+  background: radial-gradient(
+    circle at top,
+    #f4f8ff 0%,
+    #e5eef7 38%,
+    #d7e3f0 100%
+  );
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1.2rem 2.5rem;
+}
+
+.page-header {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  color: #2f6f9e;
+  font-weight: 700;
+}
+
+.page-header h1 {
+  margin: 0.2rem 0 0;
+  font-size: clamp(1.5rem, 2.2vw, 2.2rem);
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  color: #35536a;
+  max-width: 64ch;
+}
+
+.search-box {
+  display: grid;
+  gap: 0.45rem;
+  min-width: min(100%, 310px);
+  font-weight: 600;
+}
+
+.search-box span {
+  font-size: 0.86rem;
+  color: #35536a;
+}
+
+.search-box input {
+  border: 1px solid #9fb6ca;
+  background: #ffffffd6;
+  color: #102434;
+  border-radius: 0.7rem;
+  padding: 0.72rem 0.82rem;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-box input:focus-visible {
+  border-color: #2f6f9e;
+  box-shadow: 0 0 0 4px #2f6f9e1f;
+}
+
+.view-switcher {
+  margin: 0.4rem 0 1rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.switch-btn {
+  border: 1px solid #aec2d4;
+  background: #f6fbff;
+  color: #23455f;
+  border-radius: 999px;
+  padding: 0.42rem 0.8rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.switch-btn.active {
+  border-color: #2f6f9e;
+  background: #2f6f9e;
+  color: #f6fbff;
+}
+
+.table-wrap {
+  border: 1px solid #c6d4e4;
+  border-radius: 1rem;
+  background: #fbfdff;
+  overflow: hidden;
+  box-shadow: 0 20px 40px -32px #0e365933;
+}
+
+.episode-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.episode-table thead {
+  background: linear-gradient(90deg, #1f4664, #2d6c93);
+  color: #f8fcff;
+}
+
+.episode-table th,
+.episode-table td {
+  text-align: left;
+  padding: 0.82rem 0.86rem;
+  border-bottom: 1px solid #deebf7;
+  vertical-align: middle;
+}
+
+.episode-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.episode-table tbody tr:hover {
+  background-color: #edf6ff;
+}
+
+.episode-name {
+  margin-right: 0.45rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-button,
+.ghost-button {
+  border: 0;
+  border-radius: 0.65rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.icon-button {
+  width: 2rem;
+  height: 2rem;
+  background: #f7cc5f;
+  color: #2a1d08;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.ghost-button {
+  padding: 0.42rem 0.65rem;
+  background: #ebf2f8;
+  color: #1e3e56;
+  font-size: 0.86rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.18rem 0.52rem;
+}
+
+.chip-success {
+  background: #d9f7e4;
+  color: #14613f;
+}
+
+.status-message {
+  margin: 1.1rem 0;
+  font-weight: 600;
+  color: #24445d;
+}
+
+.episode-cards {
+  display: none;
+}
+
+.episode-card {
+  border: 1px solid #c6d4e4;
+  border-radius: 0.9rem;
+  padding: 0.95rem;
+  background: #fbfdff;
+  box-shadow: 0 10px 24px -24px #0e365966;
+}
+
+.episode-card h2 {
+  margin: 0.6rem 0 0.35rem;
+  font-size: 1rem;
+}
+
+.episode-card p {
+  margin: 0.25rem 0;
+  color: #35536a;
+}
+
+.episode-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0f2d4359;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  backdrop-filter: blur(2px);
+}
+
+.episode-modal {
+  width: min(980px, 96vw);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #f8fbff;
+  border: 1px solid #bed1e3;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 32px 70px -44px #0f2d43;
+}
+
+.modal-close {
+  margin-left: auto;
+  display: block;
+  background: transparent;
+  color: #27445b;
+  border: 1px solid #9cb6cb;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.episode-modal-header {
+  margin-top: 0.7rem;
+}
+
+.episode-badge {
+  display: inline-block;
+  margin: 0;
+  background: #2f6f9e;
+  color: #f2f9ff;
+  border-radius: 999px;
+  padding: 0.26rem 0.6rem;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.episode-modal-header h2 {
+  margin: 0.65rem 0 0;
+}
+
+.episode-air-date {
+  margin: 0.25rem 0 0;
+  color: #35536a;
+}
+
+.characters-section {
+  margin-top: 1rem;
+}
+
+.characters-headline {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.characters-headline h3 {
+  margin: 0;
+}
+
+.characters-headline span {
+  color: #35536a;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.characters-grid {
+  margin-top: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 0.8rem;
+}
+
+.character-tile {
+  margin: 0;
+  border: 1px solid #d4e2ee;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.character-tile img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.character-copy {
+  padding: 0.72rem;
+}
+
+.character-copy h4 {
+  margin: 0;
+  font-size: 0.98rem;
+}
+
+.character-copy p {
+  margin: 0.36rem 0 0;
+  color: #35536a;
+}
+
+@media (max-width: 900px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    min-width: 0;
+  }
+
+  .table-wrap {
+    display: none;
+  }
+
+  .episode-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 0.85rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    padding: 1.1rem 0.85rem 1.6rem;
+  }
+
+  .episode-modal {
+    width: 100%;
+    max-height: 96vh;
+    padding: 0.8rem;
+  }
+
+  .character-tile img {
+    height: 170px;
+  }
+}
